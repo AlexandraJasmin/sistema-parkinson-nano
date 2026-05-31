@@ -31,6 +31,19 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+app.get('/', (req, res) => {
+  res.json({
+    message: 'Backend Parkinson funcionando',
+    version: 'deploy-render-1',
+    endpoints: [
+      '/api/health',
+      '/api/alerts',
+      '/api/alerts/latest',
+      '/api/alerts/receive'
+    ]
+  });
+});
+
 function normalizarTipo(tipo) {
   if (!tipo) return '';
 
